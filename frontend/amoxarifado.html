@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almoxarifado</title>
+    <link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* ===== CONFIGURAÇÕES GERAIS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    padding: 1px 0 40px;
+    background: linear-gradient(135deg, #f3edff, #e8f3ff, #f8f4ff);
+    color: #454064;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    width: 92%;
+    max-width: 1250px;
+    min-height: 110px;
+    margin: 30px auto;
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid #e5ddff;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(119,102,180,0.12);
+}
+
+/* ===== LOGO ===== */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-icon {
+    min-width: 58px;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    background: linear-gradient(135deg,#e6dcff,#d8edff);
+    border: 1px solid #dcd5ff;
+    border-radius: 18px;
+}
+
+.nav-brand h1 {
+    color: #7561b5;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.nav-brand span {
+    display: block;
+    color: #8290b5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ===== USUÁRIO ===== */
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-pill {
+    padding: 12px 18px;
+    border-radius: 30px;
+    background: #eee8ff;
+    border: 1px solid #ded4ff;
+    color: #7561b5;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ===== BOTÃO SAIR ===== */
+.nav-btn,
+.btn-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#b9a7ed,#a9d3f5);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(145,131,205,0.2);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover,
+.btn-nav:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg,#a28add,#8fc3ed);
+}
+
+/* ===== ALERTA ===== */
+.alerta-estoque {
+    width: 92%;
+    max-width: 1250px;
+    margin: 0 auto 22px;
+    padding: 16px 20px;
+    background: #fff0c9;
+    border: 1px solid #f4d98d;
+    border-left: 5px solid #e9a23b;
+    border-radius: 14px;
+    color: #805b14;
+    line-height: 1.6;
+}
+
+/* ===== ESTATÍSTICAS ===== */
+.stats-bar {
+    width: 92%;
+    max-width: 1250px;
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin: 24px auto;
+}
+
+.stat-card,
+.stat-code {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 22px 18px;
+    background: rgba(255,255,255,0.94);
+    border: 1px solid #e5ddff;
+    border-radius: 20px;
+    box-shadow: 0 6px 22px rgba(119,102,180,0.08);
+    transition: 0.2s ease;
+}
+
+.stat-card:hover,
+.stat-code:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(119,102,180,0.14);
+}
+
+.stat-card > div,
+.stat-code > div {
+    min-width: 0;
+}
+
+/* ===== ÍCONES ===== */
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.stat-icon.purple {
+    background: #eee8ff;
+    color: #8067c5;
+}
+
+.stat-icon.green {
+    background: #dcf5e5;
+    color: #237647;
+}
+
+.stat-icon.orange,
+.stat-icon.yellow {
+    background: #fff0d7;
+    color: #b87516;
+}
+
+.stat-icon.red {
+    background: #ffe1e5;
+    color: #b42336;
+}
+
+/* ===== NÚMEROS ===== */
+.stat-value {
+    color: #7561b5;
+    font-size: 27px;
+    font-weight: 750;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.stat-label {
+    margin-top: 5px;
+    color: #8290a9;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+.container,
+.main-grid {
+    width: 92%;
+    max-width: 1250px;
+    margin: 30px auto;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+/* ===== CARDS ===== */
+.card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: rgba(255,255,255,0.95);
+    border: 1px solid #e5ddff;
+    border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(119,102,180,0.10);
+}
+
+.card-header {
+    padding: 22px 25px;
+    background: linear-gradient(135deg,#eee8ff,#e8f3ff);
+    border-bottom: 1px solid #e5ddff;
+}
+
+.card-header h2 {
+    color: #7561b5;
+    font-size: 19px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* ===== ABAS ===== */
+.tabs {
+    display: flex;
+    gap: 10px;
+    padding: 5px;
+    margin-bottom: 25px;
+    background: #f3efff;
+    border-radius: 14px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    color: #8290b5;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg,#b9a7ed,#a9d3f5);
+    color: white;
+    box-shadow: 0 4px 12px rgba(145,131,205,0.18);
+}
+
+.tab-btn:hover:not(.active) {
+    background: #e6dcff;
+    color: #7561b5;
+}
+
+/* ===== FORMULÁRIOS ===== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: #62558f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group small {
+    color: #929bb5;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.form-control,
+.form-group input,
+.form-group select,
+#form-control {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 15px;
+    border: 1px solid #ded4ff;
+    border-radius: 12px;
+    outline: none;
+    background: #faf9ff;
+    color: #454064;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.form-control:focus,
+.form-group input:focus,
+.form-group select:focus,
+#form-control:focus {
+    border-color: #a995e5;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(169,149,229,0.15);
+}
+
+.form-control::placeholder,
+.form-group input::placeholder {
+    color: #a6a2ba;
+}
+
+/* ===== BOTÃO REGISTRAR ===== */
+.btn-full-purple {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#b9a7ed,#a9d3f5);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(145,131,205,0.18);
+    transition: all 0.3s ease;
+}
+
+.btn-full-purple:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg,#a28add,#8fc3ed);
+    box-shadow: 0 8px 18px rgba(145,131,205,0.25);
+}
+
+.btn-full-purple:active {
+    transform: scale(0.98);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 1000px) {
+    .stats-bar {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .navbar {
+        padding: 22px;
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        width: 94%;
+        margin: 18px auto;
+        padding: 22px 16px;
+        flex-direction: column;
+        text-align: center;
+        gap: 22px;
+    }
+
+    .nav-brand {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-brand h1 {
+        font-size: 20px;
+    }
+
+    .nav-user {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .container,
+    .main-grid,
+    .stats-bar {
+        width: 94%;
+    }
+
+    .stats-bar {
+        gap: 12px;
+    }
+
+    .stat-card,
+    .stat-code {
+        padding: 16px 12px;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .stat-value {
+        font-size: 23px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card,
+    .stat-code {
+        padding: 18px;
+    }
+
+    .user-pill,
+    .btn-nav,
+    .nav-btn {
+        padding: 11px 17px;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    .tab-btn {
+        width: 100%;
+    }
+
+    .card-header h2 {
+        font-size: 17px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="nav-brand">
+            <div class="logo-icon">
+                <div>
+                    <h1>Hospital Pro - almoxerifado</h1>
+                    <span>Gestao de entrada e controle de estoque</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-user">
+            <span class="user-pill" id="nomeUsuario">Almoxerifado</span>
+            <a href="index.html" class="nav-btn">sair</a>
+        </div>
+
+    </header>
+
+    <!-- ALERTA -->
+    <div class="alerta-estoque" id="alertaEstoque" style="display: none;">
+        ⚠️ <strong>Alerta</strong>
+        <span id="alertaTexto"></span>
+    </div>
+
+    <!-- ESTATÍSTICAS -->
+    <div class="stats-bar">
+
+        <div class="stat-code">
+            <div class="stat-icon purple">📦</div>
+            <div>
+                <div class="stat-value" id="statItens">-</div>
+                <div class="stat-label">Tipos Cadastrados</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">🟢</div>
+            <div>
+                <div class="stat-value" id="statOk">-</div>
+                <div class="stat-label">Estoque normal</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon yellow">🟡</div>
+            <div>
+                <div class="stat-value" id="statBaixo">-</div>
+                <div class="stat-label">Estoque baixo (MENOR QUE 10)</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon red">🔴</div>
+            <div>
+                <div class="stat-value" id="statZerado">-</div>
+                <div class="stat-label">Estoque / esgotados</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-grid">
+
+        <!-- COLUNA ESQUERDA -->
+        <div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Entrada de medicamentos</h2>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- ABAS -->
+                    <div class="tabs">
+
+                        <button class="tab-btn active"
+                            id="tabNovo"
+                            onclick="setTab('novo')">
+                            Novo Medicamento
+                        </button>
+
+                        <button class="tab-btn"
+                            id="tabRepor"
+                            onclick="setTab('repor')">
+                            Repor Existente
+                        </button>
+
+                    </div>
+
+                    <!-- CADASTRAR NOVO -->
+                    <div id="painelNovo">
+
+                        <div class="form-group">
+
+                            <label for="emNome">
+                                Nome do Medicamento
+                            </label>
+
+                            <input
+                                type="text"
+                                id="emNome"
+                                class="form-control"
+                                placeholder="Ex: Paracetamol 750mg"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="emQtd">
+                                Quantidade
+                                <small>(unidade a adicionar)</small>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="emQtd"
+                                class="form-control"
+                                value="10"
+                                min="1"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="emUnidade">
+                                Tipos de unidades
+                            </label>
+
+                            <select id="emUnidade" class="form-control">
+                                <option value="comprimidos">Comprimidos</option>
+                                <option value="cápsulas">Cápsulas</option>
+                                <option value="frascos">Frascos</option>
+                                <option value="ampolas">Ampolas</option>
+                                <option value="saches">Sachês</option>
+                                <option value="unidades">Unidades</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="emCategoria">
+                                Categoria Farmacológica
+                            </label>
+
+                            <select name="emCategoria"
+                                id="emCategoria"
+                                class="form-control">
+
+                                <option value="Analgésico/Antipirético">
+                                    Analgésico/Antipirético
+                                </option>
+
+                                <option value="Antibiótico">Antibiótico</option>
+                                <option value="Anti-inflamatorio">Anti-inflamatorio</option>
+                                <option value="Antialergico">Antialergico</option>
+                                <option value="Protetor Gástrico">Protetor Gástrico</option>
+                                <option value="Antiespasmódico">Antiespasmódico</option>
+                                <option value="Antiemético">Antiemético</option>
+                                <option value="Solução">Solução</option>
+                                <option value="Vitamina/Suplemento">Vitamina/Suplemento</option>
+                                <option value="Geral">Geral</option>
+
+                            </select>
+
+                        </div>
+
+                        <button class="btn-full-purple" onclick="darEntrada()">
+                            Registrar entrada no estoque
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

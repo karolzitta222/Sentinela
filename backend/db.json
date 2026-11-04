@@ -14,6 +14,21 @@
       "usuario": "atendimento",
       "senha": "123",
       "tipo": "atendimento"
+    },
+    {
+      "usuario": "ana v",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "karol",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "bira",
+      "senha": "123",
+      "tipo": "triagem"
     }
   ],
   "pacientes": [
@@ -22,7 +37,7 @@
       "nome": "",
       "cpf": "",
       "tipo": "Particular",
-      "status": "triagem",
+      "status": "aguardando_medico",
       "createdAt": "2026-04-22T11:35:28.699Z"
     },
     {
@@ -70,7 +85,7 @@
       "nome": "yan",
       "cpf": "53434449.9.449",
       "tipo": "Particular",
-      "status": "triagem",
+      "status": "aguardando_medico",
       "createdAt": "2026-05-14T14:01:13.416Z"
     },
     {
@@ -78,7 +93,7 @@
       "nome": "test50",
       "cpf": "3253545235",
       "tipo": "Particular",
-      "status": "triagem",
+      "status": "aguardando_medico",
       "createdAt": "2026-05-14T14:16:59.883Z"
     },
     {
@@ -86,7 +101,7 @@
       "nome": "adriana",
       "cpf": "45455435",
       "tipo": "Particular",
-      "status": "triagem",
+      "status": "aguardando_medico",
       "createdAt": "2026-05-15T11:16:21.579Z"
     },
     {
@@ -94,8 +109,48 @@
       "nome": "miguel cachorro",
       "cpf": "045.917.691-30",
       "tipo": "Particular",
-      "status": "triagem",
+      "status": "aguardando_medico",
       "createdAt": "2026-08-05T11:46:07.805Z"
+    },
+    {
+      "id": 1792674124916,
+      "nome": "ana v",
+      "cpf": "12345678900",
+      "tipo": "Convenio",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:02:04.916Z"
+    },
+    {
+      "id": 1792674564806,
+      "nome": "jhemile",
+      "cpf": "12345678900",
+      "tipo": "Particular",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:09:24.806Z"
+    },
+    {
+      "id": 1792677165971,
+      "nome": "karol",
+      "cpf": "12345678900",
+      "tipo": "Particular",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:52:45.971Z"
+    },
+    {
+      "id": 1793199206568,
+      "nome": "jhemile",
+      "cpf": "12345678900",
+      "tipo": "Particular",
+      "status": "atendido",
+      "createdAt": "2026-10-28T14:53:26.568Z"
+    },
+    {
+      "id": 1793803996904,
+      "nome": "samira",
+      "cpf": "12345678900",
+      "tipo": "Convenio",
+      "status": "atendido",
+      "createdAt": "2026-11-04T14:53:16.904Z"
     }
   ],
   "triagens": [
@@ -286,6 +341,113 @@
       "risco": "vermelho",
       "status": "aguardando_medico",
       "createdAt": "2026-08-05T11:42:28.054Z"
+    },
+    {
+      "id": 1792673884092,
+      "nome": "ana v",
+      "sintoma": "dor_leve",
+      "temperatura": 38.3,
+      "alergia": "nao",
+      "observacao": "mulher",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T12:58:04.092Z"
+    },
+    {
+      "id": 1792674770055,
+      "pacienteId": "1792674564806",
+      "nome": "jhemile",
+      "sintoma": "falta_ar_grave",
+      "temperatura": 40,
+      "alergia": "gato",
+      "observacao": "mulher",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:12:50.055Z"
+    },
+    {
+      "id": 1792675130016,
+      "pacienteId": "1792674124916",
+      "nome": "ana v",
+      "sintoma": "dor_leve",
+      "temperatura": 38,
+      "alergia": "nao",
+      "observacao": "",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:18:50.016Z"
+    },
+    {
+      "id": 1792675340394,
+      "pacienteId": "1776857728699",
+      "nome": "gabriel",
+      "sintoma": "infarto",
+      "temperatura": 38,
+      "alergia": "mulher",
+      "observacao": "gay",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:22:20.394Z"
+    },
+    {
+      "id": 1792677203322,
+      "pacienteId": 1792677165971,
+      "nome": "karol",
+      "sintoma": "Dor",
+      "temperatura": 35,
+      "alergia": "nao",
+      "observacao": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:53:23.322Z"
+    },
+    {
+      "id": 1793804197359,
+      "pacienteId": 1785930367805,
+      "nome": "miguel cachorro",
+      "sintoma": "Dor",
+      "temperatura": 36,
+      "alergia": "nenhuma",
+      "observacao": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-04T14:56:37.359Z"
+    },
+    {
+      "id": 1793804525823,
+      "pacienteId": 1778843781579,
+      "nome": "adriana",
+      "sintoma": "Dor",
+      "temperatura": 38,
+      "alergia": "nenhuma",
+      "observacao": "",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-04T15:02:05.823Z"
+    },
+    {
+      "id": 1793804550144,
+      "pacienteId": 1778768219883,
+      "nome": "test50",
+      "sintoma": "Tosse",
+      "temperatura": 36,
+      "alergia": "nenhuma",
+      "observacao": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-04T15:02:30.144Z"
+    },
+    {
+      "id": 1793804570575,
+      "pacienteId": 1778767273416,
+      "nome": "yan",
+      "sintoma": "Falta de ar",
+      "temperatura": 39,
+      "alergia": "nenhuma",
+      "observacao": "",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-04T15:02:50.575Z"
     }
   ],
   "consultas": [
@@ -432,6 +594,50 @@
       "medicacao": "Amoxicilina",
       "obs": "",
       "createdAt": "2026-08-05T11:44:38.718Z"
+    },
+    {
+      "id": 1792673963971,
+      "paciente": "ana v",
+      "diagnostico": "virose",
+      "medicacao": "Dipirona",
+      "obs": "mulher",
+      "createdAt": "2026-10-22T12:59:23.971Z"
+    },
+    {
+      "id": 1792674825761,
+      "paciente": "jhemile",
+      "diagnostico": "gay",
+      "medicacao": "Ibuprofeno",
+      "obs": "mulher",
+      "createdAt": "2026-10-22T13:13:45.761Z"
+    },
+    {
+      "id": 1793199309469,
+      "paciente": "jhemile",
+      "diagnostico": "fresca",
+      "medicacao": "Soro fisiológico",
+      "obs": "mulher",
+      "createdAt": "2026-10-28T14:55:09.469Z"
+    },
+    {
+      "id": 1793199869544,
+      "triagemId": 1793199253093,
+      "pacienteId": 1793199206568,
+      "paciente": "jhemile",
+      "diagnostico": "fresca",
+      "medicacao": "Dramin",
+      "obs": "mulher",
+      "createdAt": "2026-10-28T15:04:29.544Z"
+    },
+    {
+      "id": 1793804098808,
+      "triagemId": 1793804048599,
+      "pacienteId": 1793803996904,
+      "paciente": "samira",
+      "diagnostico": "gay",
+      "medicacao": "Dipirona",
+      "obs": "",
+      "createdAt": "2026-11-04T14:54:58.808Z"
     }
   ]
 }
