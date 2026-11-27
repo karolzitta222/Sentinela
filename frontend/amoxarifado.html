@@ -1419,6 +1419,19 @@ function renderizarHistorico(){
     </div>
 </div>`).join("");
 }
+
+    // ─────────────────────────────────────
+    //  FECHAR MODAL AO CLICAR FORA
+    // ─────────────────────────────────────
+    document.getElementById("modalEditar").addEventListener("click", function (e) {
+      if (e.target === this) fecharModal();
+    });
+
+    // ─────────────────────────────────────
+    //  INICIALIZAÇÃO
+    // ─────────────────────────────────────
+    carregarEstoque();
+    setInterval(carregarEstoque, 30000);
 </script>
 
 </body>
