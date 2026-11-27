@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,123 +6,148 @@
     <title>Login - Hello Kitty's Hospital</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+    * {
+        box-sizing: border-box;
+    }
 
+    body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        background: linear-gradient(135deg, #beddfe, #d2c9fd, #e1cafd);
+        color: #514879;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 440px;
+        padding: 38px 32px;
+        text-align: center;
+        background: #ffffff;
+        border: 2px solid #d5c5ff;
+        border-radius: 26px;
+        box-shadow: 0 15px 40px rgba(92, 72, 160, 0.22);
+        transition: 0.3s;
+    }
+
+    .logo {
+        display: block;
+        width: 290px;
+        max-width: 100%;
+        height: 125px;
+        object-fit: contain;
+        margin: 0 auto 18px;
+    }
+
+    h2 {
+        margin: 10px 0;
+        color: #7862c7;
+        font-size: 27px;
+        font-weight: bold;
+    }
+
+    .subtitulo {
+        margin: 0 0 28px;
+        color: #8d82b8;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    input {
+        display: block;
+        width: 100%;
+        margin: 15px 0;
+        padding: 15px 16px;
+        border: 1.5px solid #d8ccf8;
+        border-radius: 12px;
+        background: #f3f0ff;
+        color: #514879;
+        font-size: 14px;
+        outline: none;
+        transition: 0.25s;
+    }
+
+    input::placeholder {
+        color: #968bbd;
+    }
+
+    input:hover {
+        border-color: #b5a1ec;
+        background: #eeebff;
+    }
+
+    input:focus {
+        border-color: #9378df;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(177, 157, 238, 0.25);
+    }
+
+    button {
+        width: 100%;
+        margin-top: 14px;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(110deg, #8fc5f7, #a997ee);
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.25s;
+        box-shadow: 0 5px 14px rgba(153, 133, 221, 0.25);
+    }
+
+    button:hover {
+        background: linear-gradient(110deg, #79b5ef, #927be0);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(142, 119, 216, 0.35);
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    button:disabled {
+        opacity: 0.65;
+        cursor: wait;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .rodape {
+        margin-top: 25px;
+        color: #9386b9;
+        font-size: 12px;
+        letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 450px) {
         body {
-            margin: 0;
-            min-height: 100vh;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: "Trebuchet MS", Arial, sans-serif;
-            background: linear-gradient(135deg, #eaf5ff, #eeeaff, #fff0f8);
-            color: #5e5b83;
+            padding: 15px;
         }
 
         .container {
-            width: 100%;
-            max-width: 440px;
-            padding: 35px 30px;
-            text-align: center;
-            background: rgba(255, 255, 255, 0.95);
-            border: 2px solid #e3dcff;
-            border-radius: 25px;
-            box-shadow: 0 12px 35px rgba(145, 133, 194, 0.18);
+            padding: 30px 22px;
+            border-radius: 22px;
         }
 
         .logo {
-            display: block;
-            width: 290px;
-            max-width: 100%;
-            height: 125px;
-            object-fit: contain;
-            margin: 0 auto 15px;
+            height: 100px;
         }
 
         h2 {
-            margin: 10px 0;
-            color: #8179c9;
-            font-size: 26px;
+            font-size: 23px;
         }
 
         .subtitulo {
-            margin: 0 0 27px;
-            color: #a09bbd;
-            font-size: 14px;
-            line-height: 1.6;
+            font-size: 13px;
         }
-
-        input {
-            display: block;
-            width: 100%;
-            margin: 14px 0;
-            padding: 15px;
-            border: 1.5px solid #dedcf5;
-            border-radius: 13px;
-            background: #fbfaff;
-            color: #5e5b83;
-            font-size: 14px;
-            outline: none;
-            transition: 0.2s;
-        }
-
-        input::placeholder {
-            color: #aaa6c3;
-        }
-
-        input:focus {
-            border-color: #aaa5e8;
-            box-shadow: 0 0 0 3px #f0edff;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 12px;
-            padding: 15px;
-            border: none;
-            border-radius: 13px;
-            background: linear-gradient(100deg, #b8d9ff, #d1c2ff);
-            color: #555183;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px #e0d9ff;
-        }
-
-        button:disabled {
-            opacity: 0.7;
-            cursor: wait;
-            transform: none;
-        }
-
-        .rodape {
-            margin-top: 24px;
-            color: #aaa6c3;
-            font-size: 12px;
-        }
-
-        @media (max-width: 450px) {
-            .container {
-                padding: 28px 20px;
-            }
-
-            .logo {
-                height: 100px;
-            }
-
-            h2 {
-                font-size: 23px;
-            }
-        }
-    </style>
+    }
+</style>
 </head>
 
 <body>

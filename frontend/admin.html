@@ -14,169 +14,272 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 25px 16px;
-            font-family: "Trebuchet MS", Arial, sans-serif;
-            background: linear-gradient(135deg, #eaf5ff, #eeeaff, #fff0f8);
-            color: #5e5b83;
+            padding: 40px 20px;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #d8e8fa 0%,
+                #e0dbf8 55%,
+                #f8def1 100%
+            );
+            color: #484966;
         }
 
+        /* CONTAINER PRINCIPAL */
         .container {
             width: 100%;
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.95);
-            border: 2px solid #e3dcff;
-            border-radius: 25px;
-            box-shadow: 0 12px 35px rgba(145, 133, 194, 0.18);
+            max-width: 680px;
+            margin: 25px auto;
+            padding: 42px 45px;
+            background: #ffffff;
+            border: 1px solid #e5e3f1;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(91, 88, 140, 0.09);
         }
 
+        /* LINK DE VOLTAR */
         .voltar {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #7e8ed0;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 30px;
+            color: #8584b7;
             text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s ease;
         }
 
         .voltar:hover {
-            color: #ad83cf;
+            color: #a58acb;
         }
 
+        /* CABEÇALHO */
         .topo {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 35px;
+            padding-bottom: 27px;
+            border-bottom: 1px solid #efedf6;
         }
 
         .logo {
             display: block;
-            width: 230px;
+            width: 190px;
             max-width: 100%;
-            height: 100px;
+            height: 85px;
             object-fit: contain;
-            margin: 0 auto 15px;
+            margin: 0 auto 22px;
         }
 
         h2 {
-            margin: 10px 0;
-            color: #8179c9;
-            font-size: 27px;
+            margin: 0 0 9px;
+            color: #68669e;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.7px;
         }
 
         .subtitulo {
-            color: #a09bbd;
-            font-size: 14px;
+            margin: 0;
+            color: #9998ae;
+            font-size: 13px;
+            letter-spacing: 0.2px;
         }
 
+        /* FORMULÁRIO */
         label {
             display: block;
-            margin: 14px 0 7px;
-            color: #7773a6;
-            font-size: 14px;
-            font-weight: bold;
+            margin: 20px 0 9px;
+            color: #666584;
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        input, select {
+        input,
+        select {
             display: block;
             width: 100%;
-            padding: 14px;
-            border: 1.5px solid #dedcf5;
-            border-radius: 13px;
-            background: #fbfaff;
-            color: #5e5b83;
+            height: 49px;
+            padding: 0 15px;
+            border: 1px solid #e1e0ed;
+            border-radius: 9px;
+            background: #fcfcff;
+            color: #555572;
+            font-family: inherit;
             font-size: 14px;
             outline: none;
+            transition: all 0.2s ease;
         }
 
-        input:focus, select:focus {
-            border-color: #aaa5e8;
-            box-shadow: 0 0 0 3px #f0edff;
+        input::placeholder {
+            color: #b1b0c3;
         }
 
+        input:focus,
+        select:focus {
+            border-color: #aaa5d8;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(170, 165, 216, 0.13);
+        }
+
+        /* BOTÃO */
         button {
             width: 100%;
-            margin-top: 22px;
-            padding: 14px;
+            height: 50px;
+            margin-top: 28px;
             border: none;
-            border-radius: 13px;
-            background: linear-gradient(100deg, #b8d9ff, #d1c2ff);
-            color: #555183;
-            font-size: 15px;
-            font-weight: bold;
+            border-radius: 9px;
+            background: linear-gradient(105deg, #aebfe9, #b9a9df);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.25s ease;
         }
 
         button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px #e0d9ff;
+            background: linear-gradient(105deg, #9eafe0, #aa96d5);
+            box-shadow: 0 5px 15px rgba(153, 143, 203, 0.22);
+            transform: translateY(-1px);
         }
 
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* DIVISÓRIA */
         hr {
-            margin: 30px 0;
+            margin: 38px 0 30px;
             border: none;
-            border-top: 1px dashed #dcd8f5;
+            border-top: 1px solid #eeedf5;
         }
 
+        /* LISTA DE USUÁRIOS */
         h3 {
-            color: #8179c9;
-            font-size: 20px;
+            margin: 0 0 20px;
+            color: #68669e;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
         }
 
         .card {
-            margin: 10px 0;
-            padding: 15px;
-            border: 1px solid #e4e0fb;
-            border-left: 5px solid #b9b0f0;
-            border-radius: 13px;
-            background: #f8f6ff;
+            margin: 11px 0;
+            padding: 17px 19px;
+            border: 1px solid #e9e7f2;
+            border-left: 3px solid #b4addd;
+            border-radius: 9px;
+            background: #fafaff;
+            color: #74738f;
+            font-size: 13px;
+            line-height: 1.7;
             overflow-wrap: anywhere;
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            background: #f6f5fc;
+            border-color: #dcd8ed;
+            border-left-color: #a79bd5;
         }
 
         .card b {
-            color: #7773b3;
+            color: #7774a8;
+            font-weight: 700;
         }
 
+        /* MENSAGENS */
         .mensagem {
-            padding: 15px;
-            border-radius: 12px;
-            background: #f7f6ff;
-            color: #9994b5;
-            font-size: 14px;
+            padding: 17px;
+            border: 1px solid #ebe9f5;
+            border-radius: 9px;
+            background: #faf9fe;
+            color: #9694ae;
+            font-size: 13px;
+            text-align: center;
         }
 
-        @media (max-width: 500px) {
+        /* RESPONSIVIDADE */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 12px;
+            }
+
             .container {
-                padding: 22px 18px;
+                margin: 12px auto;
+                padding: 28px 22px;
+                border-radius: 14px;
+            }
+
+            .topo {
+                margin-bottom: 27px;
             }
 
             h2 {
                 font-size: 23px;
+            }
+
+            .logo {
+                width: 165px;
+                height: 75px;
+            }
+
+            input,
+            select {
+                height: 47px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
             }
         }
     </style>
 </head>
 
 <body>
+
 <div class="container">
 
-    <a href="index.html" class="voltar">← Voltar para o login</a>
+    <a href="index.html" class="voltar">
+        ← Voltar para o login
+    </a>
 
     <div class="topo">
-        <img src="logo.png" alt="Hello Kitty's Hospital" class="logo">
+        <img
+            src="logo.png"
+            alt="Hello Kitty's Hospital"
+            class="logo"
+        >
+
         <h2>Cadastrar Usuário</h2>
-        <p class="subtitulo">Painel de administração hospitalar</p>
+
+        <p class="subtitulo">
+            Painel de administração hospitalar
+        </p>
     </div>
 
     <form id="formUsuario">
+
         <label for="usuario">Nome de usuário</label>
-        <input type="text" id="usuario"
-               placeholder="Digite o nome de usuário" required>
+        <input
+            type="text"
+            id="usuario"
+            placeholder="Digite o nome de usuário"
+            required
+        >
 
         <label for="senha">Senha</label>
-        <input type="password" id="senha"
-               placeholder="Crie uma senha" required>
+        <input
+            type="password"
+            id="senha"
+            placeholder="Crie uma senha"
+            required
+        >
 
         <label for="tipo">Setor do usuário</label>
         <select id="tipo" required>
@@ -188,14 +291,20 @@
             <option value="atendimento">Atendimento</option>
         </select>
 
-        <button type="submit">Cadastrar usuário</button>
+        <button type="submit">
+            Cadastrar usuário
+        </button>
+
     </form>
 
     <hr>
 
     <h3>Usuários cadastrados</h3>
+
     <div id="listaUsuarios">
-        <p class="mensagem">Carregando usuários...</p>
+        <p class="mensagem">
+            Carregando usuários...
+        </p>
     </div>
 
 </div>
@@ -217,7 +326,11 @@
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ usuario, senha, tipo })
+                body: JSON.stringify({
+                    usuario,
+                    senha,
+                    tipo
+                })
             });
 
             const dados = await resposta.json();
@@ -228,6 +341,7 @@
             }
 
             alert("Usuário cadastrado com sucesso!");
+
             form.reset();
             carregarUsuarios();
 
@@ -246,6 +360,7 @@
             }
 
             const usuarios = await resposta.json();
+
             lista.innerHTML = "";
 
             if (usuarios.length === 0) {
@@ -277,6 +392,7 @@
         } catch (erro) {
             lista.innerHTML =
                 '<p class="mensagem">Não foi possível carregar os usuários.</p>';
+
             console.error(erro);
         }
     }

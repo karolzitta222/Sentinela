@@ -13,28 +13,54 @@
             padding: 0;
             font-family: Arial, Helvetica, sans-serif;
         }
+        
 
         body {
-            background: #edf0ff;
+            background: linear-gradient(135deg, #eeebff, #e6f3ff);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             overflow: hidden;
         }
+        .links-voltar {
+    position: fixed;
+    bottom: 15px;
+    left: 20px;
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+.links-voltar a {
+    color: #8270bd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    background: #ffffffd9;
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.links-voltar a:hover {
+    color: #65519e;
+    background: #eee8ff;
+}
 
         .tv-container {
             display: flex;
             width: 95vw;
             height: 90vh;
-            gap: 18px;
+            gap: 20px;
         }
 
         .left-panel {
             display: flex;
             flex-direction: column;
             width: 35%;
-            gap: 18px;
+            gap: 20px;
+            min-width: 0;
         }
 
         .right-panel {
@@ -47,88 +73,108 @@
 
         .box {
             background: white;
-            border: 2px solid #e0d5ff;
-            border-radius: 22px;
-            padding: 20px;
+            border: 2px solid #e2d9fa;
+            border-radius: 24px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(102, 85, 143, .10);
+            box-shadow: 0 6px 24px rgba(102, 85, 143, .08);
             min-width: 0;
         }
 
         .box-title {
-            color: #8672c7;
+            color: #8875c5;
             font-size: 2.2vw;
             font-weight: bold;
             text-transform: uppercase;
-            margin-bottom: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
         }
+
+        /* LOCAL / CONSULTÓRIO */
 
         .local-box {
             flex: 1;
-            background: #f8f5ff;
+            background: linear-gradient(145deg, #f8f5ff, #eef5ff);
             border-color: #e0d5ff;
         }
 
         .local-number {
-            color: #8b79c7;
+            color: #8b79c9;
             font-size: 9vw;
             font-weight: bold;
             line-height: 1;
         }
 
+        /* HISTÓRICO */
+
         .history-box {
             flex: 1;
             justify-content: flex-start;
-            background: #f8f5ff;
-            border-color: #e0d5ff;
+            background: #ffffff;
+            border-color: #e5def7;
             overflow: hidden;
         }
 
         .history-box .box-title {
-            font-size: 1.8vw;
+            font-size: 1.7vw;
             color: #8672c7;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0eaff;
+            width: 100%;
         }
 
         #history-list {
             list-style: none;
             width: 100%;
             color: #66558f;
-            font-size: 1.5vw;
+            font-size: 1.4vw;
             font-weight: bold;
             text-align: left;
         }
 
         #history-list li {
-            margin-bottom: 8px;
-            border-bottom: 1px solid #e0d5ff;
-            padding-bottom: 5px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee8fa;
+            padding: 10px 4px;
             overflow-wrap: anywhere;
         }
 
+        /* PACIENTE CHAMADO */
+
         .patient-box {
             flex: 3;
-            background: white;
-            border: 3px solid #d9ccff;
-            border-radius: 24px;
+            background: #ffffff;
+            border: 4px solid #d9ccff;
+            border-radius: 28px;
+            padding: 30px;
+        }
+
+        .patient-box .box-title {
+            color: #a18cda;
+            font-size: 2.5vw;
+            letter-spacing: 4px;
         }
 
         .patient-name {
-            color: #8672c7;
+            color: #7965b7;
             font-size: 6.5vw;
             font-weight: bold;
             line-height: 1.2;
             overflow-wrap: anywhere;
+            padding: 10px;
         }
+
+        /* IDENTIFICAÇÃO DO SISTEMA */
 
         .logo-box {
             flex: 1;
-            background: #8672c7;
-            border: 2px solid #8672c7;
-            border-radius: 22px;
+            background: linear-gradient(135deg, #9785d1, #829ed6);
+            border: none;
+            border-radius: 24px;
         }
 
         .logo-text {
@@ -136,22 +182,39 @@
             font-size: 3.5vw;
             font-weight: bold;
             text-transform: uppercase;
+            letter-spacing: 3px;
         }
+
+        /* STATUS */
 
         .status {
-            color: #66558f;
-            font-size: 14px;
-            margin-top: 10px;
+            color: #8980a5;
+            font-size: 16px;
+            margin-top: 18px;
+            padding: 8px 16px;
+            background: #f7f4ff;
+            border-radius: 20px;
         }
 
+        /* ANIMAÇÃO DE CHAMADA */
+
         @keyframes flash {
-            0%, 100% { opacity: 1; }
-            50% { opacity: .3; }
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .55;
+                transform: scale(.99);
+            }
         }
 
         .flash {
             animation: flash .5s ease 3;
         }
+
+        /* RESPONSIVIDADE */
 
         @media (max-width: 700px) {
             .tv-container {
@@ -167,7 +230,7 @@
             }
 
             .box {
-                padding: 10px;
+                padding: 12px;
                 border-radius: 16px;
             }
 
@@ -190,11 +253,21 @@
             .logo-text {
                 font-size: 3vw;
             }
+
+            .status {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
         }
+        
     </style>
 </head>
 
 <body>
+    <div class="links-voltar">
+    <a href="medico.html">← Painel Médico</a>
+    <a href="triagem.html">← Painel Triagem</a>
+</div>
     <main class="tv-container">
         <section class="left-panel">
             <div class="box local-box">

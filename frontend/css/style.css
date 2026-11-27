@@ -1,16 +1,16 @@
 :root {
-    --azul-pastel: #b8d9ff;
-    --azul-claro: #eaf5ff;
-    --lilas-pastel: #d1c2ff;
-    --lilas-claro: #eeeaff;
-    --rosa-claro: #fff0f8;
-    --roxo: #8179c9;
-    --roxo-escuro: #555183;
+    --azul-pastel: hsl(212, 98%, 77%);
+    --azul-claro: #a7d2fb;
+    --lilas-pastel: #c2aefb;
+    --lilas-claro: #ded7ff;
+    --rosa-claro: #fddcee;
+    --roxo: #8e71cc;
+    --roxo-escuro: #695183;
     --texto: #5e5b83;
     --texto-claro: #a09bbd;
-    --borda: #e3dcff;
+    --borda: #7f7bf7;
     --branco: #ffffff;
-    --fundo-campo: #fbfaff;
+    --fundo-campo: #ffffff;
     --sombra: rgba(145, 133, 194, 0.18);
 }
 

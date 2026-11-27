@@ -8,13 +8,34 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
+    .voltar {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: #8270bd;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .voltar:hover {
+      color: #65519e;
+      transform: translateX(-3px);
+    }
+
     .cabecalho {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee7fa;
+    }
+
+    .cabecalho h2 {
+      color: #7864b0;
+      margin: 0;
     }
 
     .btn-abrir-tv,
@@ -30,12 +51,13 @@
     }
 
     .btn-abrir-tv {
-      background: #c5dff5;
-      color: #445779;
+      background: #dceeff;
+      color: #526b91;
     }
 
     .btn-abrir-tv:hover {
-      background: #a9cfea;
+      background: #c7e1f7;
+      transform: translateY(-1px);
     }
 
     .btn-atender,
@@ -47,21 +69,24 @@
     .btn-atender:hover,
     .btn-salvar:hover {
       background: #8872c7;
+      transform: translateY(-1px);
     }
 
     .btn-chamar-tv {
-      background: #00737d;
-      color: white;
+      background: #a9dce2;
+      color: #386b73;
       margin: 10px 6px 0 0;
     }
 
     .btn-chamar-tv:hover {
-      background: #005b63;
+      background: #8fcbd3;
+      transform: translateY(-1px);
     }
 
     button:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+      transform: none !important;
     }
 
     .consultorio-input {
@@ -69,11 +94,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #f2edff;
-      border: 1px solid #e2d8fa;
+      margin-bottom: 24px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f5f0ff;
+      border: 1px solid #e4d9fa;
     }
 
     .consultorio-input label {
@@ -83,41 +108,55 @@
 
     .consultorio-input input {
       width: 65px;
-      padding: 8px;
+      padding: 9px;
       text-align: center;
       border: 1px solid #d6c9f2;
-      border-radius: 8px;
+      border-radius: 9px;
+      background: white;
+      color: #51466f;
+      font: inherit;
+    }
+
+    .consultorio-input input:focus {
+      outline: 2px solid #d5c8f5;
     }
 
     #triagens {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 16px;
-      margin: 20px 0;
+      gap: 18px;
+      margin: 22px 0;
     }
 
     .card-paciente {
-      padding: 18px;
-      background: white;
+      padding: 20px;
+      background: #fff;
       border: 1px solid #e5def7;
       border-radius: 16px;
       box-shadow: 0 5px 16px #8270ad12;
       overflow-wrap: anywhere;
+      transition: 0.2s;
+    }
+
+    .card-paciente:hover {
+      box-shadow: 0 7px 20px #8270ad20;
+      transform: translateY(-2px);
     }
 
     .card-paciente h3 {
       color: #7964b5;
-      margin-bottom: 12px;
+      margin: 0 0 14px;
     }
 
     .card-paciente p {
-      margin: 9px 0;
+      margin: 10px 0;
       color: #5c5870;
+      line-height: 1.5;
     }
 
     .risco {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: bold;
@@ -142,20 +181,21 @@
 
     .consulta-form {
       max-width: 650px;
-      margin: 20px auto;
-      padding: 22px;
+      margin: 24px auto;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      background: white;
+      gap: 12px;
+      background: #fff;
       border: 1px solid #e5def7;
-      border-radius: 16px;
+      border-radius: 18px;
       box-shadow: 0 5px 16px #8270ad12;
     }
 
     .consulta-form label {
       font-weight: 600;
       color: #7561ad;
+      margin-top: 4px;
     }
 
     .consulta-form input,
@@ -165,30 +205,45 @@
       box-sizing: border-box;
       padding: 12px;
       border: 1px solid #ded6ef;
-      border-radius: 9px;
+      border-radius: 10px;
       background: #fcfbff;
       color: #454064;
       font: inherit;
-    }
-
-    .consulta-form textarea {
-      min-height: 90px;
-      resize: vertical;
+      transition: 0.2s;
     }
 
     .consulta-form input:focus,
     .consulta-form select:focus,
     .consulta-form textarea:focus {
-      outline: 2px solid #d5c8f5;
+      outline: none;
+      border-color: #b5a1e6;
+      box-shadow: 0 0 0 3px #eae2ff;
+    }
+
+    .consulta-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn-salvar {
+      margin-top: 8px;
+      padding: 13px;
     }
 
     .mensagem-vazia {
-      padding: 22px;
+      padding: 24px;
       text-align: center;
       color: #756b8c;
       background: #f3efff;
-      border-radius: 12px;
+      border: 1px solid #e6ddfa;
+      border-radius: 14px;
       grid-column: 1 / -1;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e9e1f5;
+      margin: 28px 0;
     }
 
     @media (max-width: 600px) {
@@ -196,8 +251,20 @@
         align-items: flex-start;
       }
 
+      .btn-abrir-tv {
+        width: 100%;
+      }
+
       .consulta-form {
         padding: 16px;
+      }
+
+      .consultorio-input {
+        align-items: flex-start;
+      }
+
+      #triagens {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -205,6 +272,8 @@
 
 <body>
 <div class="container">
+
+  <a href="index.html" class="voltar">← Voltar para o início</a>
 
   <header class="cabecalho">
     <h2>🩺 Painel Médico</h2>

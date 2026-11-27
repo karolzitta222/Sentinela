@@ -9,37 +9,76 @@
 
     <style>
         body {
-            background: #edf0ff;
-            color: #66558f;
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            padding: 25px 15px 40px;
+            background: linear-gradient(135deg, #d7c5fb, #b6d9ff, #d5befe);
+            color: #454064;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         .triagem-container {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 25px;
-            background: white;
-            border: 2px solid #e0d5ff;
+            max-width: 1050px;
+            margin: 20px auto;
+            padding: 30px;
+            background: rgba(255,255,255,.96);
+            border: 1px solid #e0d5ff;
             border-radius: 24px;
+            box-shadow: 0 10px 35px rgba(119,102,180,.12);
+        }
+
+        .voltar {
+            margin-bottom: 22px;
+        }
+
+        .voltar a {
+            color: #7561b5;
+            font-weight: 650;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .voltar a:hover {
+            color: #9a85da;
+            transform: translateX(-3px);
         }
 
         .topo {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
             flex-wrap: wrap;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee8ff;
         }
 
         h1, h2 {
             color: #8672c7;
         }
 
+        h1 {
+            font-size: 27px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-bottom: 17px;
+        }
+
         .fila {
-            margin: 24px 0;
-            padding: 20px;
-            background: #f8f5ff;
+            margin: 25px 0;
+            padding: 23px;
+            background: linear-gradient(135deg, #f8f5ff, #f0f7ff);
             border: 1px solid #e0d5ff;
             border-radius: 20px;
+        }
+
+        #fila-pacientes {
+            margin-bottom: 15px;
         }
 
         .paciente-item {
@@ -48,11 +87,18 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin: 10px 0;
-            padding: 14px;
+            margin: 12px 0;
+            padding: 16px;
             background: white;
             border: 1px solid #ddd3ff;
-            border-radius: 12px;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(119,102,180,.05);
+        }
+
+        .paciente-item span {
+            font-weight: 650;
+            flex: 1;
+            min-width: 150px;
         }
 
         input, select, textarea, button {
@@ -62,68 +108,149 @@
         input, select, textarea {
             display: block;
             width: 100%;
-            margin: 8px 0 16px;
-            padding: 12px;
+            margin: 8px 0 18px;
+            padding: 13px 14px;
             border: 1px solid #d9ccff;
             border-radius: 12px;
-            background: #fff;
-            box-sizing: border-box;
+            background: #faf9ff;
+            color: #454064;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #a995e5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(169,149,229,.15);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #a6a2ba;
+        }
+
+        label {
+            color: #62558f;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        textarea {
+            resize: vertical;
         }
 
         button {
-            padding: 11px 16px;
+            padding: 11px 17px;
             border: 0;
             border-radius: 12px;
-            background: #dcecff;
-            color: #554781;
-            font-weight: bold;
+            background: linear-gradient(135deg, #b9a7ed, #a9d3f5);
+            color: white;
+            font-weight: 700;
             cursor: pointer;
+            transition: .2s;
         }
 
         button:hover {
             filter: brightness(.97);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(119,102,180,.12);
+        }
+
+        button:active {
+            transform: scale(.98);
+        }
+
+        .fila > button {
+            background: #eee8ff;
+            color: #7561b5;
+        }
+
+        .paciente-item button {
+            padding: 10px 14px;
+            font-size: 13px;
+            white-space: nowrap;
         }
 
         /* Mensagem padrão */
         .mensagem {
-            margin-top: 12px;
-            padding: 12px;
+            margin-top: 18px;
+            padding: 15px;
             white-space: pre-wrap;
             border-radius: 12px;
             background: #f8f5ff;
             color: #66558f;
-            border: 1px solid transparent;
+            border: 1px solid #e0d5ff;
+            line-height: 1.5;
         }
 
-        /* CLASSIFICAÇÃO VERDE */
+        /* Classificação verde */
         .mensagem.verde {
             background: #d4edda;
             color: #155724;
             border: 1px solid #c3e6cb;
         }
 
-        /* CLASSIFICAÇÃO AMARELA */
+        /* Classificação amarela */
         .mensagem.amarelo {
             background: #fff3cd;
             color: #856404;
             border: 1px solid #ffeeba;
         }
 
-        /* CLASSIFICAÇÃO VERMELHA */
+        /* Classificação vermelha */
         .mensagem.vermelho {
             background: #f8d7da;
             color: #721c24;
             border: 1px solid #f5c6cb;
         }
 
-        .campo {
-            margin-top: 16px;
+        hr {
+            border: 0;
+            border-top: 1px solid #eee8ff;
+            margin: 28px 0;
         }
 
         @media (max-width: 600px) {
+            body {
+                padding: 12px 8px 25px;
+            }
+
             .triagem-container {
-                margin: 10px;
-                padding: 16px;
+                margin: 8px auto;
+                padding: 18px;
+                border-radius: 18px;
+            }
+
+            .topo {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 17px;
+            }
+
+            .fila {
+                padding: 15px;
+            }
+
+            .paciente-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .paciente-item span {
+                min-width: 0;
+            }
+
+            .paciente-item button {
+                width: 100%;
+            }
+
+            .topo button {
+                width: 100%;
             }
         }
     </style>
@@ -133,11 +260,15 @@
 
     <main class="triagem-container">
 
+        <div class="voltar">
+            <a href="index.html">← Voltar para o início</a>
+        </div>
+
         <div class="topo">
             <h1>Triagem Hospitalar</h1>
 
             <button type="button" onclick="abrirTV()">
-                Abrir tela da TV
+                📺 Abrir tela da TV
             </button>
         </div>
 
